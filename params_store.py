@@ -18,7 +18,7 @@ SCHEMA = {
     # --- Scanner A ---
     "MIN_GAP":        ("scanner_a", "Min. Gap", "float", 5.0, 0.5, 100, None, "% Gap zum Vortagesschluss"),
     "MIN_PRICE":      ("scanner_a", "Min. Kurs", "float", 3.0, 0.1, 1000, None, "$ — filtert Pennystocks"),
-    "MIN_VOLUME":     ("scanner_a", "Min. Premarket-Volumen", "int", 50000, 0, 50_000_000, None, "Stück"),
+    "MIN_VOLUME":     ("scanner_a", "Min. Premarket-Volumen", "int", 50000, 0, 50_000_000, None, "Stück — markiert nur, filtert nicht"),
     "TOP_N":          ("scanner_a", "Anzahl Gapper", "int", 10, 1, 30, None, "Top-N für Scanner B"),
     # --- Scanner B: Einstieg ---
     "FILTER_MODE":    ("entry", "Filter-Modus", "choice", "observe", None, None, ["observe", "enforce"],

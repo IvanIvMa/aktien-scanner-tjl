@@ -10,7 +10,7 @@ Flow:
   1. Yahoo Screener API → Top 100 day gainers (universe, can't be replaced by MCP)
   2. For each ticker: get price/volume data (TV MCP first, yfinance fallback)
   3. Premarket calculation: prev_close, PM window 4:00-9:30 ET, regular 9:30-16:00 ET
-  4. Filters: gap>5%, price>$3, premarket_volume>50K, TOP_N=10
+  4. Filters: min gap, min price, top N (editable in the cockpit, see params_store.py)
   5. ISIN mapping, float shares, news catalyst
   6. Telegram report
 
@@ -41,6 +41,8 @@ except Exception:
 import yfinance as yf
 import pandas as pd
 
+import params_store
+
 # macOS Python doesn't use the system keychain for SSL — point it at certifi's
 # CA bundle so urllib calls (Yahoo Screener, Telegram, Google News) verify like
 # curl did in the old bash version. Falls back to the default context if certifi
@@ -56,10 +58,12 @@ BERLIN = ZoneInfo("Europe/Berlin")
 HERE = os.path.dirname(os.path.abspath(__file__))
 MCP_SERVER = "/Users/ivan/Developer/Trading/Tools/TradingView-MCP/src/server.js"
 
-MIN_GAP = 5.0
-MIN_PRICE = 3.0
-MIN_VOLUME = 50_000
-TOP_N = 10
+# Editable in the cockpit (scanner_params.json), defaults in params_store.py
+_params = params_store.load("scanner_a")
+MIN_GAP = _params["MIN_GAP"]
+MIN_PRICE = _params["MIN_PRICE"]
+MIN_VOLUME = _params["MIN_VOLUME"]  # only labels low-volume gappers, does not drop them
+TOP_N = _params["TOP_N"]
 CHUNK = 25
 
 
@@ -820,7 +824,7 @@ def build_telegram_message(data, merge, existing_symbols):
         for g in gappers:
             lines.extend(_fmt_gapper(g))
     else:
-        lines.append("No gappers after filter (gap>5%, price>$3)")
+        lines.append(f"No gappers after filter (gap&gt;{MIN_GAP:g}%, price&gt;${MIN_PRICE:g})")
 
     if merge:
         lines.append(f"\n<i>Post-open update: Yahoo screener refreshed after market open.</i>")
