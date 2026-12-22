@@ -30,3 +30,6 @@ performance_equity.png
 test_equity.png
 tv_marked_*.json
 launchd_startup_*.log
+
+# Alpaca-Daten von backtest_history.py
+backtest_cache/

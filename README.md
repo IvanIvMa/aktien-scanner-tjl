@@ -103,6 +103,7 @@ ANLEITUNG.md            # Detailed project documentation (German)
 - **`tjl_rules.py`** — single source for entry and exit rules. Used by Scanner B, the position tracker, the backtest and the dashboard, so live and backtest run identical logic. Signals always come from Yahoo (TradingView only for charts).
 - New filters (above VWAP, relative volume ≥ 2, max 1 ATR above VWAP) and the VWAP-break exit run in **observe mode**: computed, stored and shown, but they do not block signals. Switch with `FILTER_MODE` / `VWAP_EXIT_MODE = "enforce"`.
 - **`backtest_exits.py`** — replays the last ~57 days of Scanner A gappers on Yahoo 5-min bars with the same rules → `backtest_results.json`.
+- **`backtest_history.py`** — multi-year backtest on Alpaca 1-min bars (`ALPACA_API_KEY`, `ALPACA_SECRET_KEY` in `.env`; free paper account) with costs, next-bar fills and a 30% holdout → `backtest_history_results.json`. Default universe is reconstructed from opening gaps (approximates Scanner A); `--universe files` uses the real gapper lists.
 - **Cockpit:** `python3 dashboard/app.py` → http://localhost:8050 (health of Scanner A/B, today's signals with filter values, positions, chart with VWAP/entry/stop, performance, backtest).
 - `tjl_scanner.sh` pins the Python interpreter (`$PYTHON`, default Python.org 3.14). Homebrew `python3` has no yfinance and silently broke Scanner B from 2026-08-31 to 2026-11-16.
 
